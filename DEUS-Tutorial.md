@@ -1,5 +1,3 @@
-# DEUS v0.6.x #
-
 To quickly start using DEUS, download the full release from the **[DOWNLOADS section](http://dsg.ce.unipr.it/?q=node/86)**, unzip it, run Eclipse, go to the workbench, right-click in the left column (`PackageExplorer` or `Navigator`), select Import ---> Existing projects into workspace. Then press Next and select, as root directory, the unzipped deus-0.6.x folder; the project will be automatically imported in your workspace.
 
 The examples/ folder contains a basic example which comes without source code, as everything it needs is included in the DEUS API. In general, we suggest to put any deus-based simulator in examples/, remembering to add the examples/yoursimulator/src/ folder to the source path of the deus project.
