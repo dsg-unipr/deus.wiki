@@ -1,4 +1,4 @@
-To quickly start using DEUS, download the full release from the **[DOWNLOADS section](http://dsg.ce.unipr.it/?q=node/86)**, unzip it, run Eclipse, go to the workbench, right-click in the left column (`PackageExplorer` or `Navigator`), select Import ---> Existing projects into workspace. Then press Next and select, as root directory, the unzipped deus-0.6.x folder; the project will be automatically imported in your workspace.
+To quickly start using DEUS, download the full release from the **[DOWNLOADS section](http://dsg.ce.unipr.it/?q=node/86)**, unzip it, run Eclipse, go to the workbench, right-click in the left column (`PackageExplorer` or `Navigator`), select Import ---> Existing projects into workspace. Then press Next and select, as root directory, the unzipped deus-0.x.y folder; the project will be automatically imported in your workspace.
 
 The examples/ folder contains a basic example which comes without source code, as everything it needs is included in the DEUS API. In general, we suggest to put any deus-based simulator in examples/, remembering to add the examples/yoursimulator/src/ folder to the source path of the deus project.
 
@@ -224,13 +224,13 @@ Starting from DEUS v.0.5.0, events with the same timestamp are randomly ordered 
 Moreover, from DEUS v.0.5.0, the `Engine` class has the `runStep()` method which advances the simulation by one event. The event queue is now returned by a method of the `Engine` class.
 
 
-# `Event` and `NodeEvent` #
+# `Event` #
 
-The it.unipr.ce.dsg.deus.core package of the DEUS API provides two abstract classes representing events: `Event` and `NodeEvent`. The first one is supposed to be for events that affect the system as a whole, without being associated to a specific node. Also log events should be implemented by subclassing `Event`. The `NodeEvent` abstract class, on the contrary, must be associated to a specific node.
+The it.unipr.ce.dsg.deus.core package of the DEUS API provides an abstract class for representing events: `Event`.
 
-`NodeEvent` has a boolean parameter "hasSameAssociatedNode": if you set it to true, all subsequent instances of your subclass will be associated to the node that was associated with the first instance of the subclass. The following example illustrate one possibile use case.
+`Event` has a boolean parameter "hasSameAssociatedNode": if you set it to true, all subsequent instances of your subclass will be associated to the node that was associated with the first instance of the subclass. The following example illustrate one possibile use case.
 
-Suppose you have three subclasses of `NodeEvent`: a `BirthEvent` (that create a node), a `ConnectionEvent` (that connect the node with other nodes) and a `DiscoveryEvent` (that performs searches inside the node) - connected in a reference as illustrated in the previous paragraph. You want that, for the same node, 1 `BirthEvent`, 1 `ConnectionEvent` and N `DiscoveryEvent` are scheduled. Thus you will set the attribute "oneShot" to "true" in `BirthEvent` and `ConnectionEvent`, and to "false" in `DiscoveryEvent`. For the latter, you MUST also set:
+Suppose you have three subclasses of `Event`: a `BirthEvent` (that create a node), a `ConnectionEvent` (that connect the node with other nodes) and a `DiscoveryEvent` (that performs searches inside the node) - connected in a reference as illustrated in the previous paragraph. You want that, for the same node, 1 `BirthEvent`, 1 `ConnectionEvent` and N `DiscoveryEvent` are scheduled. Thus you will set the attribute "oneShot" to "true" in `BirthEvent` and `ConnectionEvent`, and to "false" in `DiscoveryEvent`. For the latter, you MUST also set:
 
 ```
 <aut:param name="hasSameAssociatedNode" value="true" />
@@ -243,8 +243,6 @@ A different case is that in which you associate the process that manages `Discov
 ```
 
 But since "false" is the default value for "hasSameAssociatedNode", you can also avoid to declare the parameter.
-
-**NOTE: starting from release 0.4.9, `Event` exposes all the methods of `NodeEvent`, which is now useless (it has been removed in the 0.5.0 release).**
 
 
 # Seeds #
