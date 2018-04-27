@@ -145,29 +145,18 @@ NOTE 2:
 If you define in the XML an event and the associated process, you can obtain in the Java code a reference to the process, given a reference to the event. Look at the following example:
 
 ```
-        PurchaseEvent pevModel = null;
-	for (Iterator<Event> it = Engine.getDefault().getConfigEvents().iterator(); it.hasNext();) {
-		Event ev = it.next();
-		if (ev instanceof PurchaseEvent) {
-			pevModel = (PurchaseEvent) ev;
-			break;
-		}
-	}
-```
-
-```
-        float timestamp = pevModel.getParentProcess().getNextTriggeringTime(pevModel, currentVirtualTime);
-        if (timestamp < Engine.getDefault().getMaxVirtualTime()) {
-        	PurchaseEvent purchaseEvent = (PurchaseEvent) pevModel.createInstance(timestamp);
+        float timestamp = this.getParentProcess().getNextTriggeringTime(this, currentVirtualTime);
+        if (timestamp < pevEvent.getEngine().getMaxVirtualTime()) {
+        	PurchaseEvent purchaseEvent = (PurchaseEvent) this.createInstance(timestamp);
 		purchaseEvent.setTargetCustomer(selectedNeighbor);
 		purchaseEvent.setTargetStore(targetStore);
 		purchaseEvent.setProductId(targetProductList.get(0));
 		purchaseEvent.setBonus(bonus);
-		Engine.getDefault().insertIntoEventsList(purchaseEvent);
+		this.getEngine().insertIntoEventsList(purchaseEvent);
         }
 ```
 
-We first get a reference to the "model" of `PurchaseEvent` (the one used by the engine to create clones). The we create an instance of `PurchaseEvent` to be scheduled. The triggering time of such an instance is computed using the process associated to `PurchaseEvent`.
+From within a `PurchaseEvent` (this), we create an instance of another `PurchaseEvent` to be scheduled. The triggering time of such an instance is computed using the process associated to `PurchaseEvent`.
 
 
 # DEUS Visual Editor #
@@ -255,10 +244,10 @@ The user sets a seed in the `<aut:engine>` tag. This seed is used to generate N 
 
 If we configure the simulationto run, for example, only e1, the schedules of its instances will be again: t11, t12, t13, etc. If you modify the XML and declare another event e3 between the declaration of e1 and e2, in general the seeds will change (S1 will remain the same, S2 will become S3, and a new seed will be associated to e2). Be careful! Suggestion: declare all the events and use only those you need. If you add new events, add them after those already declared.
 
-Important note: to get the default RNG, you can use
+Important note: to get the default RNG from within an event (this), you can use
 
 ```
-Random rng = Engine.getDefault().getSimulationRandom();
+Random rng = this.getEngine().getSimulationRandom();
 ```
 
 in the Java code of your events, nodes, etc., **but do not use it in their constructor!**
@@ -297,7 +286,7 @@ Finally, in the `clone()` method you generate a random value for the actual `bud
 ```
         public Object clone() {
 		Customer clone = (Customer) super.clone();
-                Random random = Engine.getDefault().getSimulationRandom();
+                Random random = clone.getEngine().getSimulationRandom();
                 clone.setBudget(random.nextInt(maxBudget)+1);
 		return clone;
 	}
@@ -322,7 +311,7 @@ and deciding which log messages to write by setting the logging level (info, fin
 ```
 
 The other approach (**highly suggested**) is the one for producing a log file whose format is good for the GUI automator, in order to produce 2D-graph Gnuplot data (i.e. files with x,y columns).
-In your Log event, use the following code:
+In your Log event (this), use the following code:
 
 ```
 AutomatorLogger a = new AutomatorLogger("./temp/logger");
@@ -333,7 +322,7 @@ then, if you want to log the value of a variable called "var", use:
 
 ```
 fileValue.add(new LoggerObject("var", value));
-a.write(Engine.getDefault().getVirtualTime(), fileValue);
+a.write(this.getEngine().getVirtualTime(), fileValue);
 ```
 
 
