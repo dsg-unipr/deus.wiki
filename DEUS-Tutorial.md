@@ -1,4 +1,7 @@
-To quickly start using DEUS, clone or download it from GitHub, unzip it, run Eclipse, go to the workbench, right-click in the left column (`PackageExplorer` or `Navigator`), select Import ---> Existing projects into workspace. Then press Next and select, as root directory, the unzipped deus-0.x.y folder; the project will be automatically imported in your workspace.
+To quickly start using DEUS, clone or download it from GitHub, unzip it, run Eclipse, go to the workbench, right-click in the left column (`PackageExplorer` or `Navigator`), select Import ---> Existing projects into workspace. Then press Next and select, as root directory, the unzipped deus-master folder; the project will be automatically imported in your workspace. Finally, create the following folders into deus-master: 
+* log/
+* results/gnuplot/
+* temp/
 
 The examples/ folder contains a basic example which comes without source code, as everything it needs is included in the DEUS API. In general, we suggest to put any deus-based simulator in examples/, remembering to add the examples/yoursimulator/src/ folder to the source path of the deus project.
 
