@@ -2,6 +2,7 @@ To quickly start using DEUS, clone or download it from GitHub, unzip it, run Ecl
 * log/
 * results/gnuplot/
 * temp/
+* xml/
 
 The examples/ folder contains a basic example which comes without source code, as everything it needs is included in the DEUS API. In general, we suggest to put any deus-based simulator in examples/, remembering to add the examples/yoursimulator/src/ folder to the source path of the deus project.
 
