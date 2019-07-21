@@ -292,8 +292,8 @@ Finally, in the `clone()` method you generate a random value for the actual `bud
 
 ```
         public Object clone(Engine engine) {
+                Random random = engine.getSimulationRandom();
 		Customer clone = (Customer) super.clone(engine);
-                Random random = clone.getEngine().getSimulationRandom();
                 clone.setBudget(random.nextInt(maxBudget)+1);
 		return clone;
 	}
