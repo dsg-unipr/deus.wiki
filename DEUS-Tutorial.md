@@ -260,6 +260,9 @@ in the Java code of your events, nodes, etc., **but do not use it in their const
 # The `clone()` method #
 User-implemented subclasses of `Node` and `Event` are used by the DEUS parser to create objects for the simulation. For each node and event defined in the XML configuration file, the parser creates an object, then calls its `clone()` method to create other copies of such nodes and events (when necessary).
 In the `clone()` method you can put the code you want.
+
+Important note: in `Node` subclasses, the `clone()` method must have `Engine engine` as parameter; conversely, in `Event` subclasses, such a parameter is not necessary. 
+
 Example: suppose you have a class called `Customer` of which you want N different instances, each one characterized by a different budget. Through the XML you can define the max budget:
 
 ```
@@ -288,8 +291,8 @@ In the constructor of the `Customer` class you place the code for getting such a
 Finally, in the `clone()` method you generate a random value for the actual `budget` of each instance:
 
 ```
-        public Object clone() {
-		Customer clone = (Customer) super.clone();
+        public Object clone(Engine engine) {
+		Customer clone = (Customer) super.clone(engine);
                 Random random = clone.getEngine().getSimulationRandom();
                 clone.setBudget(random.nextInt(maxBudget)+1);
 		return clone;
